@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <parent>
+        <artifactId>appcha-openfeign</artifactId>
+        <groupId>cn.ijiami.openfeign</groupId>
+        <version>1.6.5-SNAPSHOT</version>
+    </parent>
+    <modelVersion>4.0.0</modelVersion>
+
+    <groupId>cn.ijiami.job.openfeign</groupId>
+    <artifactId>appcha-job-openfeign</artifactId>
+
+    <dependencies>
+        <dependency>
+            <groupId>cn.ijiami.common</groupId>
+            <artifactId>appcha-common</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.anji-plus</groupId>
+            <artifactId>captcha</artifactId>
+            <version>${com.anji-plus.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>cn.ijiami.openfeign.client</groupId>
+            <artifactId>appcha-openfeign-client</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.alibaba</groupId>
+            <artifactId>fastjson</artifactId>
+        </dependency>
+    </dependencies>
+
+</project>

@@ -1,0 +1,42 @@
+spring:
+  cloud:
+    nacos:
+      discovery:
+        enabled: true
+        #nacos集群部署 通过nginx负载均衡访问
+        server-addr: 172.10.3.140:8848
+        username: nacos
+        password: iS256ZBkeZx1
+        context-path: /nacos
+        #分组
+        group: APPCHA_GROUP
+        #命名空间
+        namespace: 5732605b-4c65-4fc8-a21a-27f0ebf1d53d
+      config:
+        #nacos集群部署 通过nginx负载均衡访问
+        server-addr: 172.10.3.140:8848
+        username: nacos
+        password: iS256ZBkeZx1
+        context-path: /nacos
+        #配置文件类型
+        #file-extension: yaml
+        #分组
+        group: APPCHA_GROUP
+        #命名空间
+        namespace: 5732605b-4c65-4fc8-a21a-27f0ebf1d53d
+        #组件配置
+        extension-configs[0].dataId: appcha-server-stg.yml
+        extension-configs[0].group: APPCHA_GROUP
+        extension-configs[0].refresh: true
+  application:
+    name: APPCHA-SERVER
+
+  profiles:
+    active: appcha-prod
+  main:
+    allow-bean-definition-overriding: true
+    allow-circular-references: true
+
+feign:
+  hystrix:
+    enabled: false

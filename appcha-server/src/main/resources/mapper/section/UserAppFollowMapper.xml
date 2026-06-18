@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.ijiami.appcha.mapper.UserAppFollowMapper">
+
+    <!-- 通用查询映射结果 -->
+    <resultMap id="BaseResultMap" type="cn.ijiami.appcha.entity.UserAppFollow">
+        <id column="id" property="id" />
+        <result column="app_id" property="appId" />
+        <result column="app_name" property="appName" />
+        <result column="app_type" property="appType" />
+        <result column="user_id" property="userId" />
+        <result column="focus_time" property="focusTime" />
+        <result column="change_number" property="changeNumber" />
+        <result column="unread_change_number" property="unreadChangeNumber" />
+        <result column="delete_time" property="deleteTime" />
+        <result column="created_time" property="createdTime" />
+    </resultMap>
+
+    <!-- 通用查询结果列 -->
+    <sql id="Base_Column_List">
+        id, app_id, app_name, app_type, user_id, focus_time, change_number, unread_change_number, delete_time, created_time
+    </sql>
+
+    <select id="queryUserAppFollowPage" resultMap="BaseResultMap">
+        select
+        <include refid="Base_Column_List"/>
+        from user_app_follow
+        where user_id = #{userId}
+        and delete_time = 0
+        order by focus_time desc
+    </select>
+
+    <update id="addChangeNum">
+        update user_app_follow set change_number=change_number+1,unread_change_number=unread_change_number+1 where id=#{id} and delete_time=0
+    </update>
+    <update id="reduceUnChangeNum">
+        UPDATE user_app_follow
+        SET unread_change_number = GREATEST(unread_change_number - #{num}, 0)
+        WHERE id = #{id}
+        AND delete_time = 0;
+    </update>
+    <select id="focusAppIds" resultType="java.lang.String">
+        select distinct app_id from user_app_follow where delete_time=0
+        <if test="userId != null">
+            and user_id = #{userId}
+        </if>
+    </select>
+    <select id="unreadTotal" resultType="java.lang.Long">
+        select count(1)
+        from user_app_follow uaf
+        left join user_app_follow_version_change_record uafvcr
+        on uaf.id=uafvcr.user_app_follow_id
+        where uaf.delete_time=0 and uaf.user_id=#{userId} and uafvcr.read_status=0
+    </select>
+</mapper>

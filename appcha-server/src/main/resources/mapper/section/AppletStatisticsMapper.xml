@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.ijiami.appcha.mapper.AppletStatisticsMapper">
+    <select id="queryCategoryList" resultType="cn.ijiami.common.vo.CategoryTypeVo">
+        select distinct industry_type as industryType,industry_name as industryName
+        from applet_statistics
+        where year=#{year} and month=#{month} and rank_type=#{rankType} and industry_type in
+        ('33','1','35','12','10','22','38','16','8','2','41','24','20','7','27','13','14','30','23','21','9','40','29','17','25','18','39','32','4','37','3','11'
+        )
+        order by
+        field(industry_type,'33','1','35','12','10','22','38','16','8','2','41','24','20','7','27','13','14','30','23','21','9','40','29','17','25','18','39','32','4','37','3','11'
+        )
+    </select>
+
+    <select id="queryOldCategoryList" resultType="cn.ijiami.common.vo.CategoryTypeVo">
+        select distinct industry_type as industryType,industry_name as industryName
+        from applet_statistics
+        where year=#{year} and month=#{month} and rank_type=1 and industry_name IN ('视频', '教育', '旅游', '电商',
+        '游戏', '银行', '基金', '医疗', '运动', '资讯', '政务')
+        order by field(industry_name, '视频', '教育', '旅游', '电商', '游戏', '银行', '基金', '医疗', '运动', '资讯',
+        '政务') ;
+    </select>
+</mapper>

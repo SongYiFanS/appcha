@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.ijiami.appcha.mapper.UserCompanyFollowMapper">
+
+    <!-- 通用查询映射结果 -->
+    <resultMap id="BaseResultMap" type="cn.ijiami.appcha.entity.UserCompanyFollow">
+        <id column="id" property="id" />
+        <result column="company_id" property="companyId" />
+        <result column="company_name" property="companyName" />
+        <result column="user_id" property="userId" />
+        <result column="focus_time" property="focusTime" />
+        <result column="change_number" property="changeNumber" />
+        <result column="unread_change_number" property="unreadChangeNumber" />
+        <result column="delete_time" property="deleteTime" />
+        <result column="created_time" property="createdTime" />
+    </resultMap>
+
+    <!-- 通用查询结果列 -->
+    <sql id="Base_Column_List">
+        id, company_id, company_name, user_id, focus_time, change_number, unread_change_number, delete_time, created_time
+    </sql>
+
+    <select id="queryUserCompanyFollowPage" resultType="cn.ijiami.common.vo.UserCompanyFollowQueryVo">
+        select ucf.id as userCompanyFollowId,ucf.company_id as companyId,
+        ucf.company_name as companyName,
+        concat(cdodr.digital_operations_division_score,'分 | ',cdodr.digital_operations_division_level) as
+        digitalOperationsDivision,
+        ucf.change_number as changeNumber,
+        ucf.unread_change_number as unreadChangeNumber
+        from user_company_follow ucf
+        left join company_index_relation cdodr on ucf.company_id = cdodr.company_id
+        where ucf.user_id = #{userId}
+        and ucf.delete_time = 0
+        order by ucf.focus_time desc
+    </select>
+
+    <select id="focusCompanyIds" resultType="java.lang.String">
+        select distinct company_id from user_company_follow where delete_time=0
+        <if test="userId != null">
+            and user_id = #{userId}
+        </if>
+    </select>
+    <update id="addChangeNum">
+        update user_company_follow set change_number=change_number+1,unread_change_number=unread_change_number+1 where id=#{id} and delete_time=0
+    </update>
+    <update id="reduceUnChangeNum">
+        UPDATE user_company_follow
+        SET unread_change_number = GREATEST(unread_change_number - #{num}, 0)
+        WHERE id = #{id}
+        AND delete_time = 0;
+    </update>
+
+    <select id="unreadAllTotal" resultType="java.lang.Long">
+        SELECT IFNULL(SUM(t.num), 0) AS total
+        FROM (SELECT unread_change_number as num
+        FROM user_company_follow
+        WHERE delete_time = 0
+        and user_id = #{userId}
+        UNION ALL
+        SELECT unread_change_number as num
+        FROM user_app_follow
+        WHERE delete_time = 0
+        and user_id = #{userId}) t;
+    </select>
+</mapper>

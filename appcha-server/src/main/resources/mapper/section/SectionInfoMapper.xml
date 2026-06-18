@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="cn.ijiami.appcha.mapper.armp.section.SectionInfoMapper">
+    <!-- 实体类映射 -->
+    <resultMap id="BaseResultMap" type="cn.ijiami.appcha.entity.armp.section.SectionInfo">
+        <id column="id" property="id"/>
+        <result column="section_name" property="sectionName"/>
+        <result column="artificial_index" property="artificialIndex"/>
+        <result column="create_time" property="createTime"/>
+        <result column="create_user_id" property="createUserId"/>
+        <result column="create_user_loginname" property="createUserLoginname"/>
+        <result column="modify_time" property="modifyTime"/>
+        <result column="modify_user_id" property="modifyUserId"/>
+        <result column="modify_user_loginname" property="modifyUserLoginname"/>
+    </resultMap>
+
+
+
+</mapper>

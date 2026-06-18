@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.ijiami.appcha.mapper.MessageRecordMapper">
+
+    <!-- 通用查询映射结果 -->
+    <resultMap id="BaseResultMap" type="cn.ijiami.appcha.entity.MessageRecord">
+        <id column="id" property="id" />
+        <result column="user_id" property="userId" />
+        <result column="message_type" property="messageType" />
+        <result column="message_note" property="messageNote" />
+        <result column="message_variable" property="messageVariable" />
+        <result column="create_time" property="createTime" />
+        <result column="relation_id" property="relationId" />
+        <result column="read_status" property="readStatus" />
+        <result column="read_time" property="readTime" />
+    </resultMap>
+
+    <!-- 通用查询结果列 -->
+    <sql id="Base_Column_List">
+        id, user_id, message_type, message_note, message_variable, create_time, relation_id, read_status, read_time
+    </sql>
+    <select id="queryMessagePageVoPage" resultType="cn.ijiami.common.vo.MessagePageVo">
+        select message_type     as messageType,
+        create_time      as createTime,
+        message_note     as messageNote,
+        message_title     as messageTitle,
+        message_variable as messageVariable,
+        read_status as readStatus,
+        id as messageId
+        from message_record
+        where user_id = #{userId}
+        <if test="query.messageType != null">
+           and message_type=#{query.messageType}
+        </if>
+        <if test="query.beginDate != null">
+           and  create_time&gt;= #{query.beginDate}
+        </if>
+        <if test="query.endDate != null">
+           and create_time&lt;= #{query.endDate}
+        </if>
+        order by create_time desc
+    </select>
+</mapper>

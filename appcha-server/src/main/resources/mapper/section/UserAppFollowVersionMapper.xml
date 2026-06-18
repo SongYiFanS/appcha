@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.ijiami.appcha.mapper.UserAppFollowVersionMapper">
+
+    <!-- 通用查询映射结果 -->
+    <resultMap id="BaseResultMap" type="cn.ijiami.appcha.entity.UserAppFollowVersion">
+        <id column="id" property="id" />
+        <result column="user_app_follow_id" property="userAppFollowId" />
+        <result column="app_id" property="appId" />
+        <result column="user_id" property="userId" />
+        <result column="app_type" property="appType" />
+        <result column="app_version" property="appVersion" />
+        <result column="created_time" property="createdTime" />
+        <result column="updated_time" property="updatedTime" />
+        <result column="delete_time" property="deleteTime" />
+    </resultMap>
+
+    <!-- 通用查询结果列 -->
+    <sql id="Base_Column_List">
+        id, user_app_follow_id, app_id, user_id, app_type, app_version, created_time, updated_time, delete_time
+    </sql>
+    <select id="queryUserAppFollowIndexByAppId" resultMap="BaseResultMap">
+        select uafv.*
+        from user_app_follow_version uafv
+        left join user_app_follow uaf on uafv.user_app_follow_id = uaf.id
+        left join user_vip uv on uaf.user_id = uv.user_id
+        where uaf.app_id =#{appId}
+        and uaf.delete_time = 0
+        and uafv.delete_time = 0
+        and uv.status = 1
+        and uv.vip_effect_time > now()
+    </select>
+</mapper>

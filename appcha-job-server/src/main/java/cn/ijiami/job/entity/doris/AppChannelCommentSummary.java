@@ -1,0 +1,34 @@
+package cn.ijiami.job.entity.doris;
+
+import com.baomidou.mybatisplus.annotation.TableField;
+import com.baomidou.mybatisplus.annotation.TableName;
+import com.fasterxml.jackson.annotation.JsonProperty;
+import io.swagger.annotations.ApiModel;
+import io.swagger.annotations.ApiModelProperty;
+import lombok.Data;
+
+import java.io.Serializable;
+
+/**
+ * @author dzy
+ */
+@Data
+@ApiModel(value = "AppChannelCommentSummary", description = "应用渠道评论汇总表")
+@TableName("zy_masp_app_comment_summary")
+public class AppChannelCommentSummary implements Serializable {
+
+    @ApiModelProperty(value = "应用id")
+    @TableField(value = "armp_app_id")
+    @JsonProperty("armp_app_id")
+    private String armpAppId;
+
+    @ApiModelProperty(value = "负面评论数")
+    @TableField(value = "total_bad_comment")
+    @JsonProperty("total_bad_comment")
+    private Long totalBadComment;
+
+    @ApiModelProperty(value = "总评论数")
+    @TableField(value = "total_comment_number")
+    @JsonProperty("total_comment_number")
+    private Long totalCommentNumber;
+}

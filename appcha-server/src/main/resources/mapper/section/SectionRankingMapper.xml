@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="cn.ijiami.appcha.mapper.armp.section.SectionRankingMapper">
+    <!-- 实体类映射 -->
+    <resultMap id="BaseResultMap" type="cn.ijiami.appcha.entity.armp.section.SectionRanking">
+        <id column="id" property="id"/>
+        <result column="section_id" property="sectionId"/>
+        <result column="section_name" property="sectionName"/>
+        <result column="ranking" property="ranking"/>
+        <result column="sort_no" property="sortNo"/>
+        <result column="year" property="year"/>
+        <result column="month" property="month"/>
+    </resultMap>
+
+    <resultMap id="QuerySectionRankingList" type="cn.ijiami.common.vo.section.SectionRankingVo">
+        <result column="ranking" property="ranking"/>
+        <result column="section_name" property="sectionName"/>
+        <result column="section_id" property="sectionId"/>
+    </resultMap>
+
+    <sql id="sectionRankingSql">
+        SELECT
+        a.ranking,
+        a.section_name,
+        a.section_id
+        FROM zy_masp_section_ranking a
+        <where>
+            <if test="query.year != null and query.year != ''">
+                AND a.year = #{query.year}
+            </if>
+            <if test="query.month != null and query.month != ''">
+                AND a.month = #{query.month}
+            </if>
+        </where>
+        ORDER BY a.ranking ASC
+    </sql>
+
+    <select id="querySectionRankingList" resultMap="QuerySectionRankingList">
+        <include refid="sectionRankingSql"></include>
+        LIMIT  ${(query.page- 1) * query.rows},${query.rows}
+    </select>
+
+    <select id="querySectionRankingListCount" resultType="long">
+        SELECT COUNT(1) FROM (<include refid="sectionRankingSql"></include>) x
+    </select>
+
+</mapper>

@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.ijiami.appcha.mapper.UserMessageQuantityMapper">
+
+    <!-- 通用查询映射结果 -->
+    <resultMap id="BaseResultMap" type="cn.ijiami.appcha.entity.UserMessageQuantity">
+        <id column="id" property="id" />
+        <result column="user_id" property="userId" />
+        <result column="total" property="total" />
+        <result column="unread_total" property="unreadTotal" />
+        <result column="create_time" property="createTime" />
+    </resultMap>
+
+    <!-- 通用查询结果列 -->
+    <sql id="Base_Column_List">
+        id, user_id, total, unread_total, create_time
+    </sql>
+    <update id="addChangeNum">
+        update user_message_quantity set total=total+1,unread_total=unread_total+1 where user_id=#{userId}
+    </update>
+    <update id="reduceUnChangeNum">
+        UPDATE user_message_quantity
+        SET unread_total = GREATEST(unread_total - #{num}, 0)
+        WHERE user_id = #{userId};
+    </update>
+</mapper>
